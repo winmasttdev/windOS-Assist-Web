@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>windOS Assist - Intelligent Remote Orchestration</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Intelligent remote system management. Control Windows & Linux clients via Telegram, utilize agentic AI task execution, and manage Wake-on-LAN recovery.">
+    <meta name="keywords" content="remote access, telegram bot, wake on lan, AI assistant, shell control, system monitoring">
+    <meta name="author" content="winmasttdev">
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="glow-bg"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-wind logo-icon"></i>
+                <span>windOS <span class="accent-text">Assist</span></span>
+            </a>
+            <nav>
+                <a href="#features">Features</a>
+                <a href="#architecture">Architecture</a>
+                <a href="#interactive-demo">Interactive Demo</a>
+                <a href="#setup">Setup</a>
+            </nav>
+            <div class="nav-right">
+                <a href="https://github.com/winmasttdev/windOS-Assist" target="_blank" class="github-nav-btn">
+                    <i class="fa-brands fa-github"></i> Star on GitHub
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-text">
+                <div class="badge"><i class="fa-solid fa-sparkles"></i> AI-Powered Remote Management</div>
+                <h1>Remote Control.<br>Elevated by <span class="gradient-text">Agentic AI.</span></h1>
+                <p>Monitor, wake, and control your Windows & Linux client machines directly from Telegram. Bypass NATs and firewalls securely using modern WebSocket tunnels, with a smart AI assistant executing tasks on your system.</p>
+                <div class="hero-actions">
+                    <a href="https://github.com/winmasttdev/windOS-Assist" target="_blank" class="btn btn-primary">
+                        <i class="fa-brands fa-github"></i> Get the Code
+                    </a>
+                    <a href="#setup" class="btn btn-secondary">
+                        <i class="fa-solid fa-book"></i> Read Setup Guide
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Hero Interactive Simulator (Mock Interface) -->
+            <div class="hero-visual">
+                <div class="simulator-card">
+                    <div class="simulator-header">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                        <span class="simulator-title"><i class="fa-brands fa-telegram"></i> Telegram Simulator</span>
+                    </div>
+                    <div class="simulator-body" id="chat-messages">
+                        <!-- Message 1 -->
+                        <div class="message system">
+                            <span class="msg-text">🤖 windOS Assist Bot is ready. Type a command to start.</span>
+                        </div>
+                        
+                        <!-- Message 2 -->
+                        <div class="message user">
+                            <span class="msg-text">/greet</span>
+                        </div>
+                        
+                        <!-- Message 3 -->
+                        <div class="message bot">
+                            <span class="msg-text">Greetings, winmastt!, Server and client status: <br>
+                            🟢 Server [Online] | 🟢 GamingPC [Online]<br>
+                            🌦️ Weather: 18°C, Partly Cloudy in Kyiv.<br>
+                            📅 Date: 2026-05-23 | ⏰ Time: 01:22:00</span>
+                            <pre class="ascii-cloud">
+      _.-'''''''-._     windOS Assist Info
+    .'  .---.      '.   ------------------
+   /   (     )       \  Server CPU: AMD Ryzen 5
+   |  (  .---'       |  Client CPU: Intel i7-12700K
+   \   (________)    /  Client GPU: NVIDIA RTX 4070
+    '.             .'   Uptime: 1 day, 4 hours
+      '-._______.-'     Uptime Server: 5 days
+                            </pre>
+                        </div>
+                    </div>
+                    <div class="simulator-input-area">
+                        <div class="quick-chips">
+                            <button onclick="triggerSimMsg('/screenshot')">📸 Screenshot</button>
+                            <button onclick="triggerSimMsg('/sysinfo')">📊 Stats</button>
+                            <button onclick="triggerSimMsg('AI: check GPU health')">🤖 Ask AI</button>
+                        </div>
+                        <div class="input-row">
+                            <input type="text" id="sim-input" placeholder="Type /command or chat with AI..." onkeydown="if(event.key === 'Enter') sendSimInput()">
+                            <button onclick="sendSimInput()"><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Engineered for Power & Simplicity</h2>
+                <p>Everything you need to orchestrate your hardware from anywhere in the world.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feat-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+                    <h3>Zero Port Forwarding</h3>
+                    <p>Clients establish outward WebSocket tunnels to the server. Works instantly behind double NATs, home routers, and strict carrier firewalls.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feat-icon"><i class="fa-solid fa-robot"></i></div>
+                    <h3>Agentic AI Assistant</h3>
+                    <p>Integrates Gemini, OpenAI, or local Ollama endpoints. The AI is aware of system states and calls tools (screenshots, shell commands) autonomously to accomplish tasks.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feat-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Wake-on-LAN Recovery</h3>
+                    <p>Trigger Wake-on-LAN magic packets from the Telegram chat to power on client PCs. Includes client-to-server WoL recovery if the server goes offline.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feat-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <h3>Decentralized Failover</h3>
+                    <p>If the server goes down, the client launches a local fallback Telegram bot. Command your machine directly without losing connection.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feat-icon"><i class="fa-solid fa-terminal"></i></div>
+                    <h3>Interactive Shell Tunnels</h3>
+                    <p>Open a persistent, interactive command prompt (`cmd.exe` or `bash`) directly inside Telegram. Run commands, check output, and manage directories in real-time.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feat-icon"><i class="fa-solid fa-cloud-sun"></i></div>
+                    <h3>Jam-Proof Telemetry</h3>
+                    <p>Uses stable IP-based geolocation and provides weather details (via Open-Meteo) even in GPS-jammed regions like Ukraine.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="architecture-sec">
+        <div class="container">
+            <div class="architecture-grid">
+                <div class="arch-text">
+                    <h2>Advanced Secure Routing</h2>
+                    <p>Unlike traditional VNC or remote desktop services that expose open ports to the internet, windOS Assist secures communication by utilizing a centralized secure WebSocket bridge.</p>
+                    
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <span class="step-num">01</span>
+                            <div>
+                                <h4>Client Handshake</h4>
+                                <p>On boot, the client gathers hardware and location stats, connects to the server, and authorizes using a pre-shared token.</p>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <span class="step-num">02</span>
+                            <div>
+                                <h4>Secure Telegram Tunnel</h4>
+                                <p>Commands from your authorized Telegram account are verified by Chat ID and routed directly through the open WebSocket tunnel.</p>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <span class="step-num">03</span>
+                            <div>
+                                <h4>Local Action Execution</h4>
+                                <p>The client process executes the shell command or takes screen captures, streaming the resulting console blocks back to Telegram instantly.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="arch-visual">
+                    <div class="visual-container">
+                        <!-- CSS-based network graph -->
+                        <div class="network-node central-hub">
+                            <i class="fa-solid fa-server"></i>
+                            <span>Server (Linux)</span>
+                        </div>
+                        <div class="network-node node-client">
+                            <i class="fa-solid fa-laptop"></i>
+                            <span>Client (Win/Linux)</span>
+                        </div>
+                        <div class="network-node node-tg">
+                            <i class="fa-brands fa-telegram"></i>
+                            <span>Telegram Bot</span>
+                        </div>
+                        <div class="connection-line line-1"></div>
+                        <div class="connection-line line-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Terminal Console Emulator -->
+    <section id="interactive-demo" class="demo-sec">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Test the Console</h2>
+                <p>Interact with the terminal emulator below. Type standard client commands and see responses.</p>
+            </div>
+            
+            <div class="terminal-container">
+                <div class="terminal-header">
+                    <div class="dot red"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                    <span class="terminal-title">windOS-Assist Console (winmastt@windos-client)</span>
+                </div>
+                <div class="terminal-body" id="term-output">
+                    <p class="term-line welcome">Welcome to windOS Assist interactive web shell.</p>
+                    <p class="term-line">Type 'help' to see list of valid commands.</p>
+                    <div class="prompt-line">
+                        <span class="prompt-prefix">winmastt@windos-client:~$</span>
+                        <input type="text" id="term-input" autofocus onkeydown="if(event.key === 'Enter') handleTermCommand()">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation & Setup -->
+    <section id="setup" class="setup-sec">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Deploy windOS Assist</h2>
+                <p>Get up and running in less than 5 minutes using the unified setup wizard.</p>
+            </div>
+            
+            <div class="setup-grid">
+                <div class="setup-card">
+                    <h3>Step 1: Get the Wizard</h3>
+                    <p>Clone the repository on your client PC (which can be your Windows laptop or desktop):</p>
+                    <pre class="code-block">
+git clone https://github.com/winmasttdev/windOS-Assist.git
+cd windOS-Assist
+                    </pre>
+                </div>
+                <div class="setup-card">
+                    <h3>Step 2: Run Setup</h3>
+                    <p>Start the interactive installer wizard. It will guide you through connecting to your Linux server and setting up startup hooks:</p>
+                    <pre class="code-block">
+python setup.py
+                    </pre>
+                </div>
+            </div>
+            
+            <div class="setup-note text-center">
+                <p><i class="fa-solid fa-circle-info"></i> The wizard automatically configures background daemons (using systemd on Linux and Task Scheduler with hidden VBS wrappers on Windows).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <p>&copy; 2026 windOS Assist. Built with Passion by <a href="https://github.com/winmasttdev" target="_blank">winmasttdev</a>.</p>
+            <div class="footer-links">
+                <a href="https://github.com/winmasttdev/windOS-Assist" target="_blank"><i class="fa-brands fa-github"></i> Source Code</a>
+                <a href="https://t.me/winmastt" target="_blank"><i class="fa-brands fa-telegram"></i> Telegram Developer</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
